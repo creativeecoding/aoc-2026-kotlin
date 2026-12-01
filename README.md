@@ -1,25 +1,17 @@
-# aoc-2026-kotlin
+# Advent of Code 2026 - Kotlin
 
-Welcome to the Advent of Code[^aoc] Kotlin project created by [creativeecoding][github] using the [Advent of Code Kotlin Template][template] delivered by JetBrains.
+My solutions for [Advent of Code 2026](https://adventofcode.com/2026) in Kotlin.
 
-In this repository, creativeecoding is about to provide solutions for the puzzles using [Kotlin][kotlin] language.
+| Day | Problem | Solution |
+| --- | --- | --- |
+| 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Day01.kt](src/Day01.kt) |
 
-If you're stuck with Kotlin-specific questions or anything related to this template, check out the following resources:
+## Notes
 
-- [Kotlin docs][docs]
-- [Kotlin Slack][slack]
-- Template [issue tracker][issues]
+### Day 1 - Dusty Shed
+All the numbers in the input are under 1000, so instead of sorting the list I just used a frequency array (`IntArray(1000)`) to count how many times each ID appears.
 
+- **Part 1:** Loop through the frequency array 3 times to find the max value, multiply its index into the result, and set that position to `0` so it doesn't get picked again.
+- **Part 2:** Same idea, just looking for the smallest non-zero count (`f[i] != 0`) instead of the max. Used `Long` for the product since the result gets pretty big.
 
-[^aoc]:
-    [Advent of Code][aoc] – An annual event of Christmas-oriented programming challenges started December 2015.
-    Every year since then, beginning on the first day of December, a programming puzzle is published every day for twenty-five days.
-    You can solve the puzzle and provide an answer using the language of your choice.
-
-[aoc]: https://adventofcode.com
-[docs]: https://kotlinlang.org/docs/home.html
-[github]: https://github.com/creativeecoding
-[issues]: https://github.com/kotlin-hands-on/advent-of-code-kotlin-template/issues
-[kotlin]: https://kotlinlang.org
-[slack]: https://surveys.jetbrains.com/s3/kotlin-slack-sign-up
-[template]: https://github.com/kotlin-hands-on/advent-of-code-kotlin-template
+Time complexity is `O(n)` because we only read the input once and the array size is fixed at 1000. Space complexity is `O(1)`.
