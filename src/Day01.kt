@@ -1,20 +1,56 @@
 fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
+    fun part1(input: List<String>): Long {
+        val f = IntArray(1000)
+        for(linie in input) {
+            val x = linie.toInt()
+            f[x]++
+        }
+
+        var p: Long = 1
+        var k = 0
+        while(k < 3) {
+            var maxi = 0
+            var poz = 0
+            for(i in 0..999) {
+                if(f[i] > maxi) {
+                    maxi = f[i]
+                    poz = i
+                }
+            }
+            p = p * poz
+            f[poz] = 0
+            k++
+        }
+
+        return p
     }
 
-    fun part2(input: List<String>): Int {
-        return input.size
+    fun part2(input: List<String>): Long {
+        val f = IntArray(1000)
+        for(linie in input) {
+            val x = linie.toInt()
+            f[x]++
+        }
+
+        var p: Long = 1
+        var k = 0
+        while(k < 3) {
+            var mini = 1000000
+            var poz = 0
+            for(i in 0..999) {
+                if(f[i] != 0 && f[i] < mini) {
+                    mini = f[i]
+                    poz = i
+                }
+            }
+            p = p * poz
+            f[poz] = 0
+            k++
+        }
+
+        return p
     }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
-
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
-
-    // Read the input from the `src/Day01.txt` file.
     val input = readInput("Day01")
     part1(input).println()
     part2(input).println()
