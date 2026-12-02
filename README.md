@@ -5,6 +5,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026) in Kotlin.
 | Day | Problem | Solution |
 | --- | --- | --- |
 | 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Day01.kt](src/Day01.kt) |
+| 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Day02.kt](src/Day02.kt) |
 
 ## Notes
 
@@ -15,3 +16,11 @@ All the numbers in the input are under 1000, so instead of sorting the list I ju
 - **Part 2:** Same idea, just looking for the smallest non-zero count (`f[i] != 0`) instead of the max. Used `Long` for the product since the result gets pretty big.
 
 Time complexity is `O(n)` because we only read the input once and the array size is fixed at 1000. Space complexity is `O(1)`.
+
+### Day 2 - Fulminating Farmland
+Mapped the repeating 6-color cycle (`r, o, y, g, b, v`) to numbers `0` through `5`, starting at position `0` (`r`).
+
+- **Part 1:** Follow the instructions in order. If the next color is ahead in the cycle (`urm > poz`), add `urm - poz`; otherwise wrap around the cycle (`6 - poz + urm`).
+- **Part 2:** Count how many of each color we have in a frequency array (`IntArray(6)`). At every step, greedily test distances from `6` down to `1` using `(poz + d) % 6` and pick the first color that still has instructions left.
+
+Time complexity is `O(n)` since we process each character once (checking at most 6 distances per step in Part 2). Space complexity is `O(1)`.
