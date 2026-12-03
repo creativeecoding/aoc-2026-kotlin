@@ -6,6 +6,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026) in Kotlin.
 | --- | --- | --- |
 | 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Day01.kt](src/Day01.kt) |
 | 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Day02.kt](src/Day02.kt) |
+| 03 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [Day03.kt](src/Day03.kt) |
 
 ## Notes
 
@@ -24,3 +25,11 @@ Mapped the repeating 6-color cycle (`r, o, y, g, b, v`) to numbers `0` through `
 - **Part 2:** Count how many of each color we have in a frequency array (`IntArray(6)`). At every step, greedily test distances from `6` down to `1` using `(poz + d) % 6` and pick the first color that still has instructions left.
 
 Time complexity is `O(n)` since we process each character once (checking at most 6 distances per step in Part 2). Space complexity is `O(1)`.
+
+### Day 3 - Foggy Forest
+Used the list of strings directly as a grid without copying it into a 2D array.
+
+- **Part 1:** Treat every `#` at `(i, j)` as the top-left corner of a normal square. Keep increasing the side length `lat` while staying inside the grid and check if the other three corners are also `#`.
+- **Part 2:** To include rotated squares, pick a starting `#` at `(i, j)` and try all step offsets `(di, dj)` with `di >= 0` and `dj >= 1` (keeping `dj >= 1` and `di >= 0` avoids counting the same square 4 times). From those offsets, calculate the other three corners by rotating 90 degrees and check if they are valid `#` positions.
+
+Time complexity is `O(n * m * min(n, m))` for Part 1 and `O(n^2 * m^2)` for Part 2. Space complexity is `O(1)`.
