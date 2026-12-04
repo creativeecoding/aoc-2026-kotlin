@@ -7,6 +7,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026) in Kotlin.
 | 01 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [Day01.kt](src/Day01.kt) |
 | 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Day02.kt](src/Day02.kt) |
 | 03 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [Day03.kt](src/Day03.kt) |
+| 04 | [Perilous Pier](https://adventofcode.com/2026/day/4) | [Day04.kt](src/Day04.kt) |
 
 ## Notes
 
@@ -33,3 +34,11 @@ Used the list of strings directly as a grid without copying it into a 2D array.
 - **Part 2:** To include rotated squares, pick a starting `#` at `(i, j)` and try all step offsets `(di, dj)` with `di >= 0` and `dj >= 1` (keeping `dj >= 1` and `di >= 0` avoids counting the same square 4 times). From those offsets, calculate the other three corners by rotating 90 degrees and check if they are valid `#` positions.
 
 Time complexity is `O(n * m * min(n, m))` for Part 1 and `O(n^2 * m^2)` for Part 2. Space complexity is `O(1)`.
+
+### Day 4 - Perilous Pier
+To find the shortest repeating pattern of length `k`, I just tested `k` from `1` up to the length of the barcode and stopped at the first one that worked.
+
+- **Part 1:** Check each line separately. For a given `k`, group indices with the same remainder (`rest` from `0` to `k - 1`) and jump through the string by `k`. Ignore `?` characters, save the first real color in `litera`, and reject `k` if another known color in that group doesn't match.
+- **Part 2:** Same logic, except I glued all the lines together into one long string first using `StringBuilder` (stripping newlines) and returned the first `k` that fits.
+
+Time complexity is `O(n^2)` in the worst case for a string of length `n`, though breaking early on mismatches makes it fast in practice. Space complexity is `O(1)` for Part 1 and `O(n)` for Part 2.
