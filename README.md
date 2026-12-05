@@ -8,6 +8,7 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026) in Kotlin.
 | 02 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [Day02.kt](src/Day02.kt) |
 | 03 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [Day03.kt](src/Day03.kt) |
 | 04 | [Perilous Pier](https://adventofcode.com/2026/day/4) | [Day04.kt](src/Day04.kt) |
+| 05 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [Day05.kt](src/Day05.kt) |
 
 ## Notes
 
@@ -42,3 +43,11 @@ To find the shortest repeating pattern of length `k`, I just tested `k` from `1`
 - **Part 2:** Same logic, except I glued all the lines together into one long string first using `StringBuilder` (stripping newlines) and returned the first `k` that fits.
 
 Time complexity is `O(n^2)` in the worst case for a string of length `n`, though breaking early on mismatches makes it fast in practice. Space complexity is `O(1)` for Part 1 and `O(n)` for Part 2.
+
+### Day 5 - Rhythmic Factory
+Parsed the buttons into a list (`butoane`) after stripping the `[` and `]` brackets, then handled each button operation (`oct` using `% 8` and `/ 8`, `bksp` with `/ 10`, `*`, `/`, `->` string replacement, and appending digits).
+
+- **Part 1:** Keep all reachable numbers in an `ArrayList` (`gasite`) starting with `0`. Loop 3 times (`pas in 1..3`), apply every button to the numbers found so far, and add the result `urm` if it isn't already in `gasite`.
+- **Part 2:** Since the display can only hold 4 digits, all valid numbers are between `0` and `9999`. Used a `BooleanArray(10000)` (`viz`) to mark reachable values and kept scanning `0..9999` in a `while(ok)` loop until no new numbers (`urm <= 9999`) could be reached.
+
+Time complexity depends on the number of buttons `b` (up to `O(b^3)` states in Part 1, while Part 2 scans the `10000`-element array until it stops finding new values). Space complexity is `O(1)` for Part 2 because of the fixed array size.
